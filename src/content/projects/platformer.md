@@ -16,6 +16,22 @@ tools: [Paper2D, Git, GitHub]
 platforms: [Windows]
 disciplines: [Level design]
 
+# [média] medias-sources/platformer/vignette.mp4 : le joueur tourne un miroir et le laser rebondit jusqu'à sa cible
+# thumbnail:
+#   webm: /media/platformer/vignette.webm
+#   mp4: /media/platformer/vignette.mp4
+#   poster: ./platformer/vignette.jpg
+#   alt: "Le joueur tourne un miroir et le laser rebondit jusqu'à sa cible."
+
+# [média] medias-sources/platformer/hero.mp4 : traversée complète du niveau
+# hero:
+#   kind: video
+#   webm: /media/platformer/hero.webm
+#   mp4: /media/platformer/hero.mp4
+#   poster: ./platformer/hero.jpg
+#   alt: "Traversée complète du niveau, énigme après énigme."
+#   caption: "Le niveau en entier."
+
 contributions:
   - "**Level design, de A à Z** : conception et construction du niveau en tilemap Paper2D (`TileMap_Demo`, `Map_Demo`), et placement des énigmes, des obstacles et des pics."
   - "TODO : compléter avec les étapes de ton travail (blockout, tests, itérations) si tu veux les détailler ici."
@@ -26,12 +42,29 @@ systems:
     solution:
       - "TODO : ta démarche, avec des valeurs concrètes : ordre d'introduction des mécaniques, nombre d'énigmes, placement des pics et des points de difficulté, réglages faits en testant (hauteur des plateformes par rapport au saut, longueur des trous par rapport au dash)."
     components: [TileMap_Demo, Map_Demo]
+    # [média] medias-sources/platformer/niveau.png : capture du niveau entier dans l'éditeur (vue de la tilemap complète)
+    # media:
+    #   kind: image
+    #   src: ./platformer/niveau.png
+    #   alt: "Vue d'ensemble du niveau dans l'éditeur : la tilemap complète avec les énigmes placées."
+    #   caption: "Le niveau entier, dans l'éditeur."
 
 learnings:
   - "TODO : 2 ou 3 points sur ce que tu as appris sur ce projet ou ce que tu ferais autrement."
 
+# gallery:
+  # [média] medias-sources/platformer/debut.png : début du niveau
+  # - kind: image
+  #   src: ./platformer/debut.png
+  #   alt: "Début du niveau : le joueur face à la première énigme."
+  #   caption: "La première énigme."
+  # [média] medias-sources/platformer/enigme.png : une énigme combinant miroirs, leviers et blocs
+  # - kind: image
+  #   src: ./platformer/enigme.png
+  #   alt: "Une énigme qui combine miroirs, levier et bloc à pousser."
+  #   caption: "Une énigme plus avancée."
+
 # Le repo est privé : pas de lien vers le code.
-# TODO : ajouter des captures du niveau (thumbnail, gallery) ou une courte vidéo.
 links: {}
 ---
 

@@ -17,8 +17,20 @@ platforms: [Windows]
 disciplines: [UX/UI]
 
 thumbnail:
+  # [média] medias-sources/snake/vignette.mp4 : le serpent attrape un piment et accélère
+  # webm: /media/snake/vignette.webm
+  # mp4: /media/snake/vignette.mp4
   poster: ./snake/game.png
   alt: Partie de Snake, un serpent bleu avance sur une grille en damier vert vers une pomme rouge.
+
+# [média] medias-sources/snake/hero.mp4 : une partie avec bonus et malus jusqu'au game over
+# hero:
+#   kind: video
+#   webm: /media/snake/hero.webm
+#   mp4: /media/snake/hero.mp4
+#   poster: ./snake/hero.jpg
+#   alt: "Une partie de Snake : le serpent mange des pommes, attrape bonus et malus de vitesse, puis meurt."
+#   caption: "Une partie complète."
 
 contributions:
   - "**Menu principal** : scène `Menu` et script `MainMenu`, avec les boutons Jouer et Quitter."
@@ -33,6 +45,14 @@ systems:
       - "**Affichage** : l'écran s'active, affiche « Score » et « Best » avec TextMesh Pro et masque le HUD de jeu."
       - "**Sortie** : Rejouer recharge la scène `Snake`, Retour menu charge la scène `Menu`. Les deux remettent `Time.timeScale` à 1 avant de changer de scène, sinon la nouvelle scène démarrerait figée."
     components: [GameOverScreen, MainMenu]
+    # [média] medias-sources/snake/fin-de-partie.mp4 : mort du serpent, écran de fin, puis Rejouer et Retour menu
+    # media:
+    #   kind: video
+    #   webm: /media/snake/fin-de-partie.webm
+    #   mp4: /media/snake/fin-de-partie.mp4
+    #   poster: ./snake/fin-de-partie.jpg
+    #   alt: "Le serpent percute un mur, l'écran de fin affiche le score, puis le joueur clique sur Rejouer."
+    #   caption: "De la mort du serpent à la partie suivante."
     diagram:
       file: ./snake/flux-scenes.svg
       alt: "Schéma de navigation. Le menu mène à la partie par le bouton Jouer. La mort du serpent ouvre l'écran de fin de partie, qui renvoie à la partie avec Rejouer ou au menu avec Retour menu."

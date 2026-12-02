@@ -27,6 +27,13 @@ const walk = (dir) => {
       hits.push('aucune vidéo : vignette, vidéo principale et vidéos des systèmes à ajouter');
     }
 
+    // Une vidéo référencée mais absente de public/ ne casse pas le build : on la signale ici.
+    if (entry.name.endsWith('.md')) {
+      for (const m of content.matchAll(/^\s*(?:webm|mp4):\s*(\/media\/\S+)/gm)) {
+        if (!fs.existsSync(path.join('public', m[1]))) hits.push(`vidéo absente : public${m[1]} (npm run media)`);
+      }
+    }
+
     if (hits.length) {
       console.log(`\n${full.split(path.sep).join('/')}`);
       hits.forEach((h) => console.log(`  ${h}`));

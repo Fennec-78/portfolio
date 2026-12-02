@@ -17,6 +17,7 @@ npm run dev        # http://localhost:4321/portfolio/ , rechargement automatique
 npm run build      # construit le site dans dist/ (échoue si un projet est mal rempli)
 npm run preview    # sert dist/ pour vérifier le résultat final
 npm run todos      # liste tout ce qui reste à remplir
+npm run media      # convertit les captures de medias-sources/ (voir « Médias »)
 ```
 
 ## Ajouter un projet
@@ -89,7 +90,19 @@ Trois formes possibles, pour `hero`, `gallery[]` et `systems[].media` :
 
 Le `alt` décrit ce qu'on **voit** (« Le serpent bleu se dirige vers une pomme… »), jamais un mot générique comme « Gameplay ».
 
-### Préparer une vignette vidéo
+### Ajouter les médias d'un projet (méthode rapide)
+
+Chaque fiche contient déjà, en commentaire, les médias prévus à leur place (vignette, vidéo principale, une vidéo par système, galerie). Chaque bloc est précédé d'une ligne `# [média]` qui dit quel fichier capturer et ce qu'il doit montrer.
+
+1. Dépose tes captures brutes dans `medias-sources/<slug>/` (dossier ignoré par git), avec le nom indiqué : `vignette.mp4`, `hero.mp4`, `reconnexion.mp4`, `village.png`…
+2. Pour ne garder qu'un passage d'une vidéo, ajoute le début (et la fin) en secondes au nom : `vignette@42.mp4` (8 s à partir de 42 s), `hero@10-75.mp4`.
+3. Lance `npm run media`. Les vidéos sont converties en WebM + MP4 dans `public/media/<slug>/`, avec leur image fixe en `.jpg` dans `src/content/projects/<slug>/`. Les images y sont copiées. Les fichiers déjà à jour sont sautés (`npm run media -- --force` pour tout refaire, `npm run media -- chat` pour un seul projet).
+4. Dans le `.md`, retire les `# ` devant le bloc du média ajouté (pas devant la ligne `# [média]`). Pour la galerie, décommente aussi la ligne `# gallery:`. Si une image est en `.jpg`, corrige l'extension dans `src`.
+5. Vérifie l'`alt` : il doit décrire ce qu'on voit vraiment dans ta capture.
+
+`npm run media` utilise ffmpeg : `winget install Gyan.FFmpeg`, puis rouvrir le terminal. `npm run todos` signale une vidéo citée dans un `.md` mais absente de `public/media/`.
+
+### Préparer une vignette vidéo à la main
 
 Une vignette fait 6 à 10 secondes, en 16:9, sans son, et pèse idéalement moins de 1,5 Mo. Avec [ffmpeg](https://ffmpeg.org/) :
 

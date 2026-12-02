@@ -16,6 +16,22 @@ tools: [Git, GitHub]
 platforms: [Windows]
 disciplines: [Gameplay]
 
+# [média] medias-sources/endless-runner/vignette.mp4 : le coureur file sur la piste et esquive un obstacle
+# thumbnail:
+#   webm: /media/endless-runner/vignette.webm
+#   mp4: /media/endless-runner/vignette.mp4
+#   poster: ./endless-runner/vignette.jpg
+#   alt: "Le coureur file sur la piste et esquive un obstacle."
+
+# [média] medias-sources/endless-runner/hero.mp4 : une course jusqu'au game over
+# hero:
+#   kind: video
+#   webm: /media/endless-runner/hero.webm
+#   mp4: /media/endless-runner/hero.mp4
+#   poster: ./endless-runner/hero.jpg
+#   alt: "Une course : la piste défile, les obstacles se multiplient jusqu'au game over."
+#   caption: "Une course complète."
+
 contributions:
   - "**Mise en place du projet** : création du projet Unreal et du `.gitignore` partagé par l'équipe."
   - "**Génération procédurale du sol** : première version, avec `BP_Floor`, `BP_RunnerGameMode` et la carte `Runner_Map`."
@@ -27,9 +43,24 @@ systems:
     solution:
       - "TODO : comment les tuiles de sol sont créées puis supprimées, avec des valeurs concrètes (longueur d'une tuile, nombre de tuiles générées d'avance, moment de la suppression)."
     components: [BP_Floor, BP_RunnerGameMode]
+    # [média] medias-sources/endless-runner/generation.mp4 : vue éloignée : les tuiles apparaissent devant le coureur et disparaissent derrière
+    # media:
+    #   kind: video
+    #   webm: /media/endless-runner/generation.webm
+    #   mp4: /media/endless-runner/generation.mp4
+    #   poster: ./endless-runner/generation.jpg
+    #   alt: "Vue éloignée de la piste : de nouvelles tuiles apparaissent devant le coureur et disparaissent derrière lui."
+    #   caption: "La piste générée au fil de la course."
 
 learnings:
   - "TODO : 2 ou 3 points sur ce que tu as appris sur ce projet ou ce que tu ferais autrement."
+
+# gallery:
+  # [média] medias-sources/endless-runner/course.png : la course en cours avec le score
+  # - kind: image
+  #   src: ./endless-runner/course.png
+  #   alt: "Le coureur sur la piste, le score affiché à l'écran."
+  #   caption: "En pleine course."
 
 links:
   repo: https://github.com/BASile15/EndlessRunner

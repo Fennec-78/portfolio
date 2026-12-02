@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "todos": "node scripts/list-todos.mjs"
+    "todos": "node scripts/list-todos.mjs",
+    "media": "node scripts/media.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

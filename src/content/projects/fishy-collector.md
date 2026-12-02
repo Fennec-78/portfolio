@@ -7,26 +7,24 @@ status: Terminé
 featured: true
 order: 3
 
-role: "Level design des deux cartes, collisions et déplacements du joueur (TODO : à confirmer)"
+role: Level design des deux cartes et collisions avec le décor
 team: 6 personnes
 duration: Du 5 mars au 27 avril 2026
 engine: Unreal Engine
 languages: [Blueprints]
 tools: [Git, GitHub, JetBrains Rider]
-platforms: ["TODO : plateforme (ex. Windows)"]
-disciplines: [Level design, Gameplay]
+platforms: [Windows]
+disciplines: [Level design]
 
 contributions:
-  - "**Déplacements du joueur** : création du personnage pêcheur et de son contrôle (`BP_Pecheur`, `BP_PecheurController`, `BP_PecheurGameMode`, mapping d'entrées `IMC_Default`), puis ajout du personnage final et de ses animations."
-  - "**Carte 1, le village portuaire** : première version de la carte, puis refonte en village de pêcheurs, avec la végétation et un easter egg."
+  - "**Carte 1, le village portuaire** : première version de la carte, puis refonte en village de pêcheurs, avec la végétation."
   - "**Carte 2, le lac** : terrain peint (couches d'herbe et de terre), décor, zone de pêche, puis ajout d'une grotte."
-  - "**Collisions** : entre le joueur et l'eau, sur l'hameçon (`BP_FishingHook`) et la zone de pêche (`BP_FishPool`), et sur les bâtiments importés du village."
-  - "**Tutoriel** : widget `WBP_Tuto` et icône de guidage `WBP_GuideIcon`, reliés au shop (`BP_Shop`) et au rangement des cannes (`BP_FishingRodStorage`)."
-  - "TODO : relire et confirmer cette liste, tirée de mes commits sur le repo."
+  - "**Easter egg** caché dans la carte du village."
+  - "**Collisions avec le décor** : entre la canne à pêche et l'eau où l'on peut pêcher (`BP_FishingHook`, `BP_FishPool`), entre le joueur et l'eau, et sur les bâtiments importés du village."
 
 systems:
-  - name: Collisions entre le joueur, l'eau et la ligne
-    problem: "TODO : le problème à résoudre, en une ou deux phrases (ex. le joueur ne doit pas entrer dans l'eau, mais l'hameçon doit pouvoir y tomber et détecter la zone de pêche)."
+  - name: Collisions entre la canne, l'eau et le joueur
+    problem: "L'eau doit réagir différemment selon ce qui la touche : l'hameçon de la canne doit pouvoir y tomber et détecter une zone où l'on peut pêcher, alors que le joueur ne doit pas pouvoir y entrer. TODO : à reformuler si besoin."
     solution:
       - "TODO : comment tu as réglé les collisions, avec des valeurs concrètes (canaux ou profils de collision, volumes bloquants autour de l'eau, réponse de l'hameçon face à `BP_FishPool`)."
     components: [BP_FishPool, BP_FishingHook, BP_Pecheur]
@@ -45,6 +43,6 @@ links:
   repo: https://github.com/Multislache/FishyCollector
 ---
 
-FishyCollector est un jeu de pêche développé à 6 sous Unreal Engine 5.6. Le joueur pêche grâce à un QTE, enregistre ses prises dans un bestiaire avec leur poids et leur taille, les revend et achète de nouvelles cannes au shop. Le jeu compte deux cartes : un village portuaire et un lac. Je me suis surtout occupé de ces deux cartes, des collisions et des déplacements du joueur.
+FishyCollector est un jeu de pêche développé à 6 sous Unreal Engine 5.6. Le joueur pêche grâce à un QTE, enregistre ses prises dans un bestiaire avec leur poids et leur taille, les revend et achète de nouvelles cannes au shop. Le jeu compte deux cartes : un village portuaire et un lac. C'était un projet de cours. Je me suis occupé du level design des deux cartes, easter egg compris, et des collisions avec le décor.
 
-TODO : en une ou deux phrases, ce qui rend ce projet intéressant de ton point de vue (et confirmer qu'il s'agit d'un projet de cours).
+TODO : en une ou deux phrases, ce qui rend ce projet intéressant de ton point de vue.

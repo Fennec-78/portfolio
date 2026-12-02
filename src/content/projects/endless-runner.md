@@ -7,13 +7,13 @@ status: Terminé
 featured: false
 order: 5
 
-role: "Génération procédurale du sol (TODO : à confirmer)"
-team: "6 personnes (TODO : à confirmer)"
+role: Génération procédurale du sol
+team: 6 personnes
 duration: 1 semaine, du 16 au 23 février 2026
 engine: Unreal Engine
 languages: [Blueprints, C++]
 tools: [Git, GitHub]
-platforms: ["TODO : plateforme (ex. Windows)"]
+platforms: [Windows]
 disciplines: [Gameplay]
 
 contributions:

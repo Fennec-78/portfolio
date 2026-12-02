@@ -2,18 +2,18 @@
 title: Chat
 slug: chat
 pitch: Un jeu du chat multijoueur sous Unreal Engine en C++. Le chat doit toucher un autre joueur pour lui passer le rôle. Au bout de 2 minutes, celui qui est encore le chat a perdu.
-type: Personnel
+type: Cours
 status: Terminé
 featured: true
 order: 2
 
-role: "Développement complet : gameplay, réseau, interface (TODO : à confirmer)"
-team: "Solo (TODO : à confirmer)"
+role: "Développement complet : gameplay, réseau, interface"
+team: Solo
 duration: Du 26 mars au 2 mai 2026
 engine: Unreal Engine
 languages: [C++, Blueprints]
 tools: [Git, GitHub]
-platforms: ["TODO : plateforme (ex. Windows)"]
+platforms: [Windows]
 disciplines: [Réseau, Gameplay, UX/UI]
 
 contributions:
@@ -54,13 +54,12 @@ systems:
 
 learnings:
   - "TODO : 2 ou 3 points sur ce que tu as appris sur ce projet ou ce que tu ferais autrement."
-  - "TODO (piste) : le jeton `Bearer` envoyé à l'API est le pseudo du joueur, ce n'est pas une vraie authentification. Et la suppression de session vise toujours `127.0.0.1`, donc elle échoue quand l'API tourne sur un autre PC. À garder, ou à retirer si tu ne veux pas en parler."
 
 # Le repo est privé : pas de lien vers le code.
 # TODO : ajouter une vidéo de gameplay (links.video ou hero) et des captures (gallery).
 links: {}
 ---
 
-Chat reprend le jeu du chat de la cour de récréation, en ligne. Un joueur tiré au hasard est le chat et doit en toucher un autre pour lui passer le rôle avant la fin du chrono. J'ai développé tout le projet en C++ sous Unreal Engine : la boucle menu, lobby et partie, la réplication de l'état de jeu, et une API maison pour trouver les parties sur le réseau local.
+Chat reprend le jeu du chat de la cour de récréation, en ligne. Un joueur tiré au hasard est le chat et doit en toucher un autre pour lui passer le rôle avant la fin du chrono. C'est un projet de cours que j'ai réalisé seul, en C++ sous Unreal Engine : la boucle menu, lobby et partie, la réplication de l'état de jeu, et une API maison pour trouver les parties sur le réseau local.
 
-TODO : en une ou deux phrases, ce qui rend ce projet intéressant de ton point de vue (et préciser s'il s'agit d'un projet de cours).
+TODO : en une ou deux phrases, ce qui rend ce projet intéressant de ton point de vue.

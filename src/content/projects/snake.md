@@ -7,13 +7,13 @@ status: Terminé
 featured: false
 order: 6
 
-role: "Interface : menu principal et écran de fin de partie (TODO : à confirmer)"
-team: "6 personnes (TODO : à confirmer)"
+role: "Interface : menu principal et écran de fin de partie"
+team: 6 personnes
 duration: 1 semaine, du 25 au 31 janvier 2026
 engine: Unity
 languages: [C#]
 tools: [Visual Studio, Git, GitHub]
-platforms: ["TODO : plateforme (ex. Windows)"]
+platforms: [Windows]
 disciplines: [UX/UI]
 
 thumbnail:
@@ -24,7 +24,6 @@ contributions:
   - "**Menu principal** : scène `Menu` et script `MainMenu`, avec les boutons Jouer et Quitter."
   - "**Écran de fin de partie** : script `GameOverScreen`, appelé à la mort du serpent depuis `Snake`. Il affiche le score et le meilleur score, puis propose Rejouer ou Retour menu."
   - "**Correctif** de l'interface de fin de partie dans la scène `Snake`."
-  - "TODO : relire et confirmer cette liste, tirée de mes commits sur le repo."
 
 systems:
   - name: Fin de partie et navigation entre les scènes

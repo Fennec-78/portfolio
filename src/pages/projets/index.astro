@@ -1,0 +1,154 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/projects';
+import { DISCIPLINES, PROJECT_TYPES } from '../../data/taxonomy';
+import { t } from '../../i18n';
+
+const projects = await getProjects();
+// On ne propose que les filtres qui correspondent à au moins un projet.
+const disciplines = DISCIPLINES.filter((d) => projects.some((p) => p.data.disciplines.includes(d)));
+const types = PROJECT_TYPES.filter((ty) => projects.some((p) => p.data.type === ty));
+const L = t.projects;
+---
+
+<Base title={`${L.title} | Ilyes Zaïdi`} description={L.description}>
+  <div class="page">
+    <header class="head">
+      <h1>{L.title}</h1>
+      <p>{L.intro}</p>
+    </header>
+
+    <noscript><style is:inline>.filters { display: none !important; }</style></noscript>
+    <div class="filters" data-filters>
+      <div class="group" role="group" aria-labelledby="f-discipline">
+        <span class="group-label" id="f-discipline">{L.filterDiscipline}</span>
+        {
+          disciplines.map((d) => (
+            <button type="button" class="chip" data-filter="discipline" data-value={d} aria-pressed="false">
+              {d}
+            </button>
+          ))
+        }
+      </div>
+      <div class="group" role="group" aria-labelledby="f-type">
+        <span class="group-label" id="f-type">{L.filterType}</span>
+        {
+          types.map((ty) => (
+            <button type="button" class="chip" data-filter="type" data-value={ty} aria-pressed="false">
+              {ty}
+            </button>
+          ))
+        }
+      </div>
+      <div class="status-row">
+        <p
+          class="count"
+          aria-live="polite"
+          data-filter-count
+          data-none={L.count(0)}
+          data-one={L.count(1)}
+          data-many={L.count(2).replace('2', '{n}')}
+        >
+          {L.count(projects.length)}
+        </p>
+        <button type="button" class="link-btn" data-filter-reset hidden>{L.reset}</button>
+      </div>
+    </div>
+
+    <ul class="grid" role="list">
+      {projects.map((p, i) => <ProjectCard project={p} eager={i < 2} />)}
+    </ul>
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/filters';
+  import '../../scripts/previews';
+</script>
+
+<style>
+  .head {
+    display: grid;
+    gap: 16px;
+    padding-block: 16px 32px;
+  }
+
+  h1 {
+    font-size: var(--t-xxl);
+    line-height: 1;
+    font-weight: 800;
+    font-stretch: 75%;
+  }
+
+  .filters {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .filters[hidden] {
+    display: none;
+  }
+
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .group-label {
+    min-width: 6rem;
+    font-family: var(--f-titre);
+    font-size: var(--t-s);
+    font-weight: 650;
+    color: var(--graphite);
+  }
+
+  .chip {
+    min-height: 40px;
+    padding: 0 16px;
+    font-family: var(--f-titre);
+    font-size: var(--t-xs);
+    font-weight: 550;
+    color: var(--encre);
+    background: var(--bristol);
+    border: 1px solid var(--encre);
+    border-radius: var(--rayon);
+    cursor: pointer;
+  }
+
+  .chip[aria-pressed='true'] {
+    color: var(--graphite);
+    background: var(--surligneur);
+    border-color: var(--graphite);
+    font-weight: 700;
+  }
+
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: baseline;
+  }
+
+  .count {
+    font-family: var(--f-titre);
+    font-size: var(--t-xs);
+    color: var(--plomb);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .grid > :global([hidden]) {
+    display: none;
+  }
+</style>

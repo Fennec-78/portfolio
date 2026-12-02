@@ -1,0 +1,54 @@
+---
+import { profile } from '../data/profile';
+import { t } from '../i18n';
+import { url } from '../lib/text';
+interface Props {
+  level?: 'h2' | 'h3';
+}
+const { level: H = 'h2' } = Astro.props;
+---
+
+<section class="contact" aria-labelledby="contact-titre">
+  <H id="contact-titre">{t.contact.title}</H>
+  <p>{t.contact.text}</p>
+  <p class="email"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+  <ul class="contact-links">
+    <li><a href={profile.linkedin} rel="me">{t.contact.linkedin}</a></li>
+    <li><a href={profile.github} rel="me">{t.contact.github} ({profile.githubHandle})</a></li>
+    <li><a href={url(profile.cv)}>{t.contact.cv}</a></li>
+  </ul>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 16px;
+  }
+
+  .email {
+    font-family: var(--f-titre);
+    font-size: clamp(1.25rem, 4.5vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 700;
+    font-stretch: 87.5%;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    list-style: none;
+    padding: 0;
+    font-family: var(--f-titre);
+  }
+
+  .contact-links li {
+    margin: 0;
+  }
+
+  .contact-links a {
+    display: inline-block;
+    line-height: 3rem;
+  }
+</style>

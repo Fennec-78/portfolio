@@ -1,0 +1,87 @@
+---
+// Un bloc « système » de la page projet : problème, solution, composants, média, diagramme.
+import fs from 'node:fs';
+import path from 'node:path';
+import Media from './Media.astro';
+import Inline from './Inline.astro';
+import { t } from '../i18n';
+import type { CollectionEntry } from 'astro:content';
+
+type System = CollectionEntry<'projects'>['data']['systems'][number];
+interface Props {
+  system: System;
+}
+const { system } = Astro.props;
+
+// Le diagramme est un fichier SVG inséré tel quel dans la page,
+// pour qu'il hérite des polices et de la couleur d'encre.
+let svg = '';
+if (system.diagram) {
+  const file = path.resolve('src/content/projects', system.diagram.file);
+  svg = fs.readFileSync(file, 'utf-8').replace(/<\?xml[^>]*>/, '');
+  svg = svg.replace('<svg ', `<svg role="img" aria-label="${system.diagram.alt.replace(/"/g, '&quot;')}" `);
+}
+---
+
+<article class="system">
+  <h3><Inline text={system.name} /></h3>
+  <p><strong>{t.project.problem}.</strong> <Inline text={system.problem} /></p>
+  <div>
+    <p><strong>{t.project.solution}.</strong></p>
+    <ul>
+      {system.solution.map((s) => <Inline as="li" text={s} />)}
+    </ul>
+  </div>
+  {
+    system.components.length > 0 && (
+      <p class="components">
+        <strong>{t.project.components} :</strong>{' '}
+        {system.components.map((c, i) => (
+          <>
+            <code>{c}</code>
+            {i < system.components.length - 1 && ', '}
+          </>
+        ))}
+      </p>
+    )
+  }
+  {
+    system.media ? (
+      <Media media={system.media} sizes="(min-width: 1024px) 720px, 100vw" />
+    ) : (
+      <div class="media-todo">
+        <span class="todo">{t.project.todoMedia}</span>
+      </div>
+    )
+  }
+  {system.diagram && <figure class="diagram-wrap" set:html={svg} />}
+</article>
+
+<style>
+  .system {
+    display: grid;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 2px solid var(--encre);
+  }
+
+  .system h3 {
+    font-size: 1.25rem;
+    line-height: 2rem;
+  }
+
+  .system + .system {
+    margin-top: 40px;
+  }
+
+  .diagram-wrap {
+    padding: 16px;
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    overflow-x: auto;
+  }
+
+  .diagram-wrap :global(svg) {
+    min-width: 560px;
+  }
+</style>

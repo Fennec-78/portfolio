@@ -1,0 +1,21 @@
+---
+// Liste clé/valeur à points de conduite (« Rôle ........ valeur »).
+import { inline } from '../lib/text';
+interface Props {
+  rows: { label: string; value: string | readonly string[] }[];
+}
+const rows = Astro.props.rows
+  .map((r) => ({ label: r.label, value: Array.isArray(r.value) ? r.value.join(', ') : (r.value as string) }))
+  .filter((r) => r.value.trim() !== '');
+---
+
+<dl class="sheet">
+  {
+    rows.map((r) => (
+      <>
+        <dt>{r.label}</dt>
+        <dd set:html={inline(r.value)} />
+      </>
+    ))
+  }
+</dl>

@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import Inline from '../components/Inline.astro';
+import { profile } from '../data/profile';
+import { t } from '../i18n';
+import { url } from '../lib/text';
+
+const L = t.about;
+---
+
+<Base title={`${L.title} | Ilyes Zaïdi`} description={L.description}>
+  <div class="page">
+    <header class="head">
+      <h1>{L.title}</h1>
+      <p class="lead">{profile.headline}. {profile.disciplines}.</p>
+      <p>{profile.positioning}</p>
+      <p><Inline text={profile.availability} /></p>
+      <p><a class="btn btn-plein" href={url(profile.cv)}>{t.nav.cv}</a></p>
+    </header>
+
+    <div class="cols">
+      <section class="bristol panel" aria-labelledby="formation">
+        <h2 id="formation">{L.education}</h2>
+        {
+          profile.education.map((e) => (
+            <article class="entry">
+              <h3>{e.title}</h3>
+              <p class="where">
+                {e.school}, {e.period}
+              </p>
+              <ul>
+                {e.points.map((pt) => (
+                  <Inline as="li" text={pt} />
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </section>
+
+      <section class="bristol panel" aria-labelledby="competences">
+        <h2 id="competences">{L.skills}</h2>
+        <dl class="sheet skills">
+          {
+            profile.skills.map((s) => (
+              <>
+                <dt>{s.group}</dt>
+                <dd>{s.items.join(', ')}</dd>
+              </>
+            ))
+          }
+        </dl>
+        <h2 id="langues" class="sub">{L.languages}</h2>
+        <dl class="sheet">
+          {
+            profile.languages.map((l) => (
+              <>
+                <dt>{l.name}</dt>
+                <dd>{l.level}</dd>
+              </>
+            ))
+          }
+        </dl>
+      </section>
+    </div>
+
+    <section class="other" aria-labelledby="autres">
+      <h2 id="autres">{L.otherXp}</h2>
+      <p class="other-intro">{L.otherXpIntro}</p>
+      <div class="other-grid">
+        {
+          profile.otherExperience.map((x) => (
+            <article class="bristol panel entry">
+              <h3>{x.company}</h3>
+              <p class="where">
+                {x.role}, {x.place}, {x.period}
+              </p>
+              <ul>
+                {x.points.map((pt) => (
+                  <Inline as="li" text={pt} />
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <div class="contact">
+      <ContactBlock />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: 16px;
+    max-width: 42em;
+    padding-block: 16px 40px;
+  }
+
+  .head p + p {
+    margin-top: 0;
+  }
+
+  h1 {
+    font-size: var(--t-xxl);
+    line-height: 1;
+    font-weight: 800;
+    font-stretch: 75%;
+  }
+
+  .lead {
+    font-family: var(--f-titre);
+    font-size: var(--t-l);
+    line-height: 2rem;
+    font-weight: 600;
+    color: var(--encre);
+  }
+
+  .cols {
+    display: grid;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .cols {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+
+  .panel {
+    display: grid;
+    gap: 24px;
+    padding: 24px;
+    min-width: 0;
+  }
+
+  .panel h2 {
+    font-size: var(--t-l);
+    line-height: 2rem;
+  }
+
+  .sub {
+    margin-top: 16px;
+  }
+
+  .entry {
+    display: grid;
+    gap: 8px;
+  }
+
+  .entry h3 {
+    font-size: var(--t-m);
+    line-height: 1.5rem;
+  }
+
+  .where {
+    font-family: var(--f-titre);
+    font-size: var(--t-xs);
+    color: var(--plomb);
+  }
+
+  .entry ul {
+    font-size: var(--t-s);
+    line-height: 1.5rem;
+  }
+
+  .other {
+    margin-top: 80px;
+  }
+
+  .other-intro {
+    max-width: 42em;
+    margin: 16px 0 24px;
+  }
+
+  .other-grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .other-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .contact {
+    margin-top: 80px;
+  }
+</style>

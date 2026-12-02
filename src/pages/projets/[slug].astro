@@ -1,0 +1,348 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import FactSheet from '../../components/FactSheet.astro';
+import Tags from '../../components/Tags.astro';
+import Media from '../../components/Media.astro';
+import Inline from '../../components/Inline.astro';
+import SystemBlock from '../../components/SystemBlock.astro';
+import { getProjects } from '../../lib/projects';
+import { t } from '../../i18n';
+import { url, markTodos } from '../../lib/text';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.data.slug },
+    props: {
+      project,
+      prev: projects[i - 1] ?? null,
+      next: projects[i + 1] ?? null,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project, prev, next } = Astro.props;
+const p = project.data;
+// Corps Markdown (« Le projet ») avec les TODO rendus visibles.
+const body = markTodos(project.rendered?.html ?? '');
+const L = t.project;
+
+// Image d'aperçu pour LinkedIn : la vignette du projet si elle existe.
+const ogImage = p.thumbnail?.poster
+  ? (await getImage({ src: p.thumbnail.poster, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src
+  : undefined;
+
+const sheet = [
+  { label: L.fields.role, value: p.role },
+  { label: L.fields.team, value: p.team },
+  { label: L.fields.duration, value: p.duration },
+  { label: L.fields.engine, value: p.engine },
+  { label: L.fields.languages, value: p.languages },
+  { label: L.fields.tools, value: p.tools },
+  { label: L.fields.platforms, value: p.platforms },
+];
+
+const links = [
+  p.links.itch && { href: p.links.itch, label: L.linkItch },
+  p.links.video && { href: p.links.video, label: L.linkVideo },
+  p.links.repo && { href: p.links.repo, label: L.linkRepo },
+].filter(Boolean) as { href: string; label: string }[];
+---
+
+<Base title={`${p.title} | Ilyes Zaïdi`} description={p.pitch} image={ogImage} type="article">
+  <article>
+    <header class="head page">
+      <p class="back"><a href={url('/projets')}>{L.back}</a></p>
+      <p class="meta">
+        <span class="type">{p.type}</span>
+        {p.status === 'En cours' && <span class="status">{p.status}</span>}
+      </p>
+      <h1>{p.title}</h1>
+      <p class="pitch">{p.pitch}</p>
+      <Tags items={p.disciplines} />
+      <div class="hero-media">
+        {
+          p.hero ? (
+            <Media media={p.hero} eager caption={false} />
+          ) : p.thumbnail?.poster ? (
+            <div class="frame">
+              <Image
+                src={p.thumbnail.poster}
+                alt={p.thumbnail.alt}
+                widths={[768, 1280, 1920]}
+                sizes="(min-width: 1264px) 1200px, 100vw"
+                format="webp"
+                loading="eager"
+                fetchpriority="high"
+              />
+              <span class="frame-tag todo">{L.todoHero}</span>
+            </div>
+          ) : (
+            <div class="media-todo">
+              <span class="todo">{L.todoHero}</span>
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="body page">
+      <aside class="aside" aria-labelledby="fiche">
+        <div class="bristol fiche">
+          <h2 id="fiche">{L.sheet}</h2>
+          <FactSheet rows={sheet} />
+        </div>
+      </aside>
+
+      <div class="paper bristol">
+        <section class="block" aria-labelledby="concept">
+          <h2 id="concept">{L.about}</h2>
+          <div class="prose" set:html={body} />
+        </section>
+
+        <section class="block" aria-labelledby="contrib">
+          <h2 id="contrib">{L.contributions}</h2>
+          <ul>
+            {p.contributions.map((c) => <Inline as="li" text={c} />)}
+          </ul>
+        </section>
+
+        {
+          p.systems.length > 0 && (
+            <section class="block block-wide" aria-labelledby="systemes">
+              <h2 id="systemes">{L.systems}</h2>
+              <div>
+                {p.systems.map((s) => (
+                  <SystemBlock system={s} />
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        {
+          p.learnings.length > 0 && (
+            <section class="block" aria-labelledby="retiens">
+              <h2 id="retiens">{L.learnings}</h2>
+              <ul>
+                {p.learnings.map((l) => <Inline as="li" text={l} />)}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      p.gallery.length > 0 && (
+        <section class="page gallery" aria-labelledby="galerie">
+          <h2 id="galerie">{L.gallery}</h2>
+          <div class="gallery-grid">
+            {p.gallery.map((m) => (
+              <Media media={m} sizes="(min-width: 1264px) 592px, (min-width: 768px) 50vw, 100vw" />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      links.length > 0 && (
+        <section class="page links" aria-labelledby="liens">
+          <h2 id="liens">{L.links}</h2>
+          <ul>
+            {links.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <nav class="page project-nav" aria-label={L.otherProjects}>
+      <div>
+        {
+          prev && (
+            <a href={url(`/projets/${prev.data.slug}`)} rel="prev">
+              <span class="nav-label">{L.previous}</span>
+              <span class="nav-title">{prev.data.title}</span>
+            </a>
+          )
+        }
+      </div>
+      <a class="nav-all" href={url('/projets')}>{L.back}</a>
+      <div class="nav-next">
+        {
+          next && (
+            <a href={url(`/projets/${next.data.slug}`)} rel="next">
+              <span class="nav-label">{L.next}</span>
+              <span class="nav-title">{next.data.title}</span>
+            </a>
+          )
+        }
+      </div>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: 16px;
+    padding-block: 16px 40px;
+  }
+
+  .back {
+    font-family: var(--f-titre);
+    font-size: var(--t-xs);
+    line-height: 1.5rem;
+  }
+
+  .meta {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+
+  h1 {
+    font-size: var(--t-xxl);
+    line-height: 1;
+    font-weight: 800;
+    font-stretch: 75%;
+  }
+
+  .pitch {
+    max-width: 40em;
+  }
+
+  .hero-media {
+    margin-top: 8px;
+  }
+
+  .body {
+    display: grid;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .body {
+      grid-template-columns: 4fr 8fr;
+      gap: 40px;
+    }
+
+    .aside {
+      position: sticky;
+      top: 24px;
+    }
+  }
+
+  .fiche {
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .fiche h2,
+  .paper h2 {
+    font-size: var(--t-l);
+    line-height: 2rem;
+  }
+
+  .paper {
+    display: grid;
+    gap: 48px;
+    min-width: 0;
+    padding: 24px 16px 40px;
+  }
+
+  @media (min-width: 768px) {
+    .paper {
+      padding: 40px;
+    }
+  }
+
+  .block {
+    max-width: 42em;
+  }
+
+  .block-wide {
+    max-width: none;
+  }
+
+  .block > h2 {
+    margin-bottom: 16px;
+  }
+
+  .prose :global(p + p) {
+    margin-top: 16px;
+  }
+
+  .gallery,
+  .links {
+    margin-top: 80px;
+  }
+
+  .gallery h2,
+  .links h2 {
+    margin-bottom: 24px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    gap: 32px 24px;
+  }
+
+  @media (min-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .links ul {
+    font-family: var(--f-titre);
+  }
+
+  .project-nav {
+    display: grid;
+    gap: 16px;
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 2px solid var(--encre);
+    font-family: var(--f-titre);
+  }
+
+  @media (min-width: 768px) {
+    .project-nav {
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+    }
+
+    .nav-next {
+      text-align: right;
+    }
+  }
+
+  .project-nav a {
+    display: inline-block;
+    line-height: 1.5rem;
+    padding-block: 8px;
+  }
+
+  .nav-label {
+    display: block;
+    font-size: var(--t-xs);
+    color: var(--plomb);
+  }
+
+  .nav-title {
+    display: block;
+    font-size: var(--t-l);
+    line-height: 2rem;
+    font-weight: 700;
+  }
+</style>

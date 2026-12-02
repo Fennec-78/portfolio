@@ -1,101 +1,163 @@
-# Portfolio — Étudiant Informatique & Jeux Vidéo
+# Portfolio d'Ilyes Zaïdi
 
-Site portfolio statique pour candidature Master, avec option d'impression / export PDF.
+Site statique (Astro) publié sur **https://fennec-78.github.io/portfolio**.
 
-## Structure des fichiers
+- `/` : présentation et projets phares
+- `/projets` : tous les projets, filtrables par discipline et par type
+- `/projets/<slug>` : l'étude de cas d'un projet
+- `/a-propos` : parcours, compétences, autres expériences, contact
 
-```
-portfolio/
-│
-├── index.html              ← Page principale
-│
-├── css/
-│   ├── variables.css       ← Tokens de design (couleurs, typos, espacements)
-│   ├── reset.css           ← Normalisation & base
-│   ├── layout.css          ← Grilles, sections, hero, footer
-│   ├── components.css      ← Navbar, boutons, cartes, formulaire, tags
-│   ├── animations.css      ← Keyframes & classes d'animation
-│   └── print.css           ← Styles dédiés impression / PDF
-│
-├── js/
-│   ├── nav.js              ← Navbar sticky, lien actif, hamburger mobile
-│   ├── animations.js       ← Reveal au scroll (IntersectionObserver), compteurs
-│   └── form.js             ← Validation du formulaire de contact
-│
-└── README.md               ← Ce fichier
-```
+## Lancer le site en local
 
-## Personnalisation rapide
+Prérequis : Node.js 22 ou plus récent.
 
-### 1. Identité
-Dans `index.html`, remplace :
-- `[Ton Prénom]` → ton prénom (titre de page + balise meta)
-- `TON_PRENOM.DEV` → ton domaine ou pseudo
-- `Prénom` / `Nom` → dans la section hero
-- `[Ville]` → ta ville universitaire
-- `[Nom du Master]` → le master visé
-
-### 2. Stats hero
-```html
-<span class="stat__num" data-count="3">0</span>  ← change le chiffre
-```
-
-### 3. Compétences
-Ajoute / retire des `<span class="tag">` dans les `.skill-card`.  
-Utilise `tag--hot` pour mettre en avant tes points forts.
-
-### 4. Projets
-Duplique ou modifie les `<article class="project-card">`.  
-Change `data-emoji` pour l'icône de la vignette.
-
-### 5. Liens de contact
-Dans la section `#contact`, mets à jour :
-- `href="mailto:..."` → ton email
-- `href="https://linkedin.com/in/..."` → ton LinkedIn
-- `href="https://github.com/..."` → ton GitHub
-- `href="https://....itch.io"` → ton itch.io (si applicable)
-
-### 6. Couleurs
-Tout dans `css/variables.css` → modifie `--color-accent`, `--color-bg`, etc.
-
-## Formulaire de contact
-
-Par défaut, le formulaire simule un envoi.  
-Pour le rendre fonctionnel, intègre [Formspree](https://formspree.io) :
-
-1. Crée un compte sur formspree.io
-2. Crée un formulaire et récupère ton ID (ex: `xabcdefg`)
-3. Dans `js/form.js`, remplace le bloc "Simulation d'envoi" par :
-
-```js
-fetch('https://formspree.io/f/TON_ID', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    name: nameInput.value,
-    email: emailInput.value,
-    message: messageInput.value
-  })
-});
-```
-
-## Impression / Export PDF
-
-Clique sur le bouton **"⊡ Imprimer / PDF"** dans la navbar.  
-Le fichier `css/print.css` bascule automatiquement sur fond blanc avec texte noir.
-
-Depuis Chrome/Firefox : **Fichier → Imprimer → Enregistrer au format PDF**
-
-## Mise en ligne gratuite
-
-**GitHub Pages :**
 ```bash
-git init
-git add .
-git commit -m "Portfolio initial"
-git remote add origin https://github.com/TONPSEUDO/portfolio.git
-git push -u origin main
-# Puis : Settings → Pages → Source: main branch
+npm install        # une seule fois
+npm run dev        # http://localhost:4321/portfolio/ , rechargement automatique
+npm run build      # construit le site dans dist/ (échoue si un projet est mal rempli)
+npm run preview    # sert dist/ pour vérifier le résultat final
+npm run todos      # liste tout ce qui reste à remplir
 ```
 
-**Netlify :** Glisse-dépose le dossier `portfolio/` sur [netlify.com/drop](https://netlify.com/drop)
+## Ajouter un projet
+
+Pas besoin de toucher au code. Il suffit de :
+
+1. créer `src/content/projects/<slug>.md` (copier `snake.md` est le plus simple) ;
+2. mettre ses **images** dans `src/content/projects/<slug>/` (elles sont redimensionnées et converties en WebP au build) ;
+3. mettre ses **vidéos** dans `public/media/<slug>/` (elles sont servies telles quelles) ;
+4. lancer `npm run build`. Si un champ manque ou est invalide, le message d'erreur indique lequel.
+
+Le projet apparaît alors sur `/projets`, dans les filtres, dans la navigation précédent/suivant et dans le sitemap. Avec `featured: true`, il apparaît aussi sur l'accueil (4 projets au maximum, triés par `order`).
+
+### Champs du frontmatter
+
+| Champ | Obligatoire | Exemple / rôle |
+| --- | --- | --- |
+| `title` | oui | `Snake` |
+| `slug` | oui | `snake`, donne l'adresse `/projets/snake` |
+| `pitch` | oui | Une phrase qui décrit le jeu |
+| `type` | oui | `Équipe`, `Personnel` ou `Cours` |
+| `status` | non | `Terminé` (par défaut) ou `En cours` |
+| `featured` | non | `true` pour l'afficher sur l'accueil |
+| `order` | oui | Ordre d'affichage, du plus petit au plus grand |
+| `role` | oui | Ton rôle, affiché sur la vignette |
+| `team` | oui | `6 personnes` |
+| `duration` | oui | `1 semaine, du 25 au 31 janvier 2026` |
+| `engine` | oui | `Unity 6 (6000.3.5f1)` |
+| `languages`, `tools`, `platforms` | non | Listes : `[C#]` |
+| `disciplines` | oui | Une ou plusieurs valeurs parmi celles de `src/data/taxonomy.ts` |
+| `thumbnail` | non | Vignette : `webm`, `mp4`, `poster` (image), `alt` |
+| `hero` | non | Vidéo principale de la page projet (voir « Médias ») |
+| `contributions` | oui | Liste de ce que **tu** as fait |
+| `systems` | non | Blocs « Systèmes et techniques » (voir plus bas) |
+| `learnings` | non | 2 ou 3 points « Ce que j'en retiens » |
+| `gallery` | non | Liste de médias avec légende |
+| `links` | non | `itch`, `video`, `repo` (adresses complètes) |
+
+Le texte sous le frontmatter est le paragraphe « Le projet ».
+
+Dans les textes du frontmatter, `**gras**` et `` `NomDuScript` `` sont reconnus. Tout texte qui contient `TODO` s'affiche sur le site dans un encadré surligné : rien d'inachevé ne passe inaperçu.
+
+Pour ajouter une discipline (par ex. `Audio`), ajoute-la dans `src/data/taxonomy.ts`.
+
+### Médias
+
+Trois formes possibles, pour `hero`, `gallery[]` et `systems[].media` :
+
+```yaml
+# Vidéo hébergée sur le site (lecteur HTML5)
+- kind: video
+  webm: /media/snake/partie.webm
+  mp4: /media/snake/partie.mp4
+  poster: ./snake/partie.png
+  alt: Le serpent mange une pomme et accélère.
+  caption: Le bonus de vitesse en action.
+
+# Vidéo YouTube (le lecteur ne se charge qu'au clic)
+- kind: youtube
+  id: dQw4w9WgXcQ
+  alt: Trailer de Lil' Sbires.
+  caption: Trailer de la version de démo.
+
+# Image
+- kind: image
+  src: ./snake/menu.png
+  alt: Menu principal avec le top 10 des scores.
+  caption: Menu principal.
+```
+
+Le `alt` décrit ce qu'on **voit** (« Le serpent bleu se dirige vers une pomme… »), jamais un mot générique comme « Gameplay ».
+
+### Préparer une vignette vidéo
+
+Une vignette fait 6 à 10 secondes, en 16:9, sans son, et pèse idéalement moins de 1,5 Mo. Avec [ffmpeg](https://ffmpeg.org/) :
+
+```bash
+# WebM (léger, utilisé en priorité)
+ffmpeg -i capture.mp4 -ss 0 -t 8 -vf "scale=960:-2,fps=30" -an -c:v libvpx-vp9 -b:v 0 -crf 40 -row-mt 1 public/media/snake/vignette.webm
+# MP4 (secours pour Safari ancien)
+ffmpeg -i capture.mp4 -ss 0 -t 8 -vf "scale=960:-2,fps=30" -an -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart public/media/snake/vignette.mp4
+# Image fixe (affichée avant la lecture et si l'utilisateur réduit les animations)
+ffmpeg -i public/media/snake/vignette.mp4 -frames:v 1 src/content/projects/snake/vignette.png
+```
+
+Puis dans le `.md` :
+
+```yaml
+thumbnail:
+  webm: /media/snake/vignette.webm
+  mp4: /media/snake/vignette.mp4
+  poster: ./snake/vignette.png
+  alt: Le serpent bleu attrape un piment et accélère sur la grille.
+```
+
+Les vignettes ne se chargent que lorsqu'elles sont utiles : à l'écran sur l'accueil, au survol sur `/projets` (à l'écran sur mobile). Rien ne se lance si le visiteur a demandé moins d'animations, et un bouton permet de mettre les aperçus en pause.
+
+### Diagrammes
+
+Un bloc système peut avoir un diagramme SVG (machine à états, flux…) :
+
+```yaml
+diagram:
+  file: ./snake/flux-scenes.svg
+  alt: Description complète du schéma pour les lecteurs d'écran.
+```
+
+Le SVG est inséré dans la page : utilise `currentColor` pour les traits, ils prendront la couleur d'encre du site. Voir `src/content/projects/snake/flux-scenes.svg`.
+
+## Déployer
+
+Le déploiement est automatique : chaque `git push` sur `main` lance `.github/workflows/deploy.yml`, qui construit le site et le publie sur GitHub Pages en 1 à 2 minutes.
+
+Une seule fois, sur GitHub : **Settings > Pages > Build and deployment > Source : GitHub Actions**.
+
+Le site est servi sous `/portfolio` : la configuration est dans `astro.config.mjs` (`site` et `base`). Dans le code, les liens internes passent par `url()` (`src/lib/text.ts`) pour inclure ce préfixe.
+
+## Modifier les textes
+
+- Textes d'interface (menus, boutons, titres de sections) : `src/i18n/fr.ts`
+- Identité, parcours, compétences, contact : `src/data/profile.ts`
+- CV : remplacer `public/cv/CV_Zaidi_Ilyes.pdf` (garder le même nom)
+- Image d'aperçu LinkedIn : `public/og.png` (1200 × 630)
+
+### Ajouter l'anglais plus tard
+
+Les textes ne sont pas écrits dans les composants. Pour une version anglaise : copier `src/i18n/fr.ts` en `en.ts`, créer `src/data/profile.en.ts`, ajouter un champ de langue (ou un dossier `en/`) aux projets, puis générer les pages sous `/en/` avec la configuration `i18n` d'Astro.
+
+## Structure
+
+```
+src/
+  content.config.ts      schéma des projets (Zod)
+  content/projects/      un .md par projet + ses images
+  data/                  profil, listes de disciplines et de types
+  i18n/fr.ts             textes d'interface
+  components/            vignette vidéo, fiche technique, bloc système…
+  layouts/Base.astro     <head>, SEO, en-tête, pied de page
+  pages/                 accueil, projets, étude de cas, à propos, 404
+  scripts/               previews vidéo et filtres (seul JavaScript du site)
+  styles/                palette, typographie, grille
+public/
+  cv/  media/  og.png  favicon.svg  robots.txt
+```

@@ -1,0 +1,161 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wdth.css';
+import '@fontsource-variable/literata/wght.css';
+import '../styles/global.css';
+import titleFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
+import textFont from '@fontsource-variable/literata/files/literata-latin-wght-normal.woff2?url';
+import { t } from '../i18n';
+import { profile } from '../data/profile';
+import { url } from '../lib/text';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Image Open Graph absolue ou relative au site ; par défaut og.png */
+  image?: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description, image = url('og.png'), type = 'website' } = Astro.props;
+const site = Astro.site ?? new URL('https://fennec-78.github.io');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(image, site).href;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const isCurrent = (href: string) => path === href.replace(/\/$/, '') || (href !== url('/') && path.startsWith(href));
+const nav = [
+  { href: url('/projets'), label: t.nav.projects },
+  { href: url('/a-propos'), label: t.nav.about },
+];
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <meta name="theme-color" content="#e6eeec" />
+    <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content={t.locale} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}, ${profile.headline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">{t.skipLink}</a>
+    <header class="site-header page">
+      <a class="site-name" href={url('/')} aria-current={path === url('/').replace(/\/$/, '') ? 'page' : undefined}>
+        {profile.name}
+      </a>
+      <nav aria-label={t.nav.label}>
+        <ul>
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href={url(profile.cv)}>{t.nav.cv}</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer page">
+      <p>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      </p>
+      <p class="footer-note">{profile.name}. {t.footer.built}</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 24px;
+    min-height: 64px;
+    padding-block: 8px;
+  }
+
+  .site-name {
+    font-family: var(--f-titre);
+    font-size: var(--t-m);
+    font-weight: 700;
+    line-height: 3rem;
+    text-decoration: none;
+    color: var(--encre);
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav li {
+    margin: 0;
+  }
+
+  nav a {
+    display: inline-block;
+    font-family: var(--f-titre);
+    font-size: var(--t-s);
+    font-weight: 550;
+    line-height: 3rem;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .site-footer {
+    margin-top: 80px;
+    padding-block: 24px 40px;
+    border-top: 2px solid var(--encre);
+    font-size: var(--t-xs);
+    line-height: 1.5rem;
+  }
+
+  .footer-note {
+    color: var(--plomb);
+  }
+</style>

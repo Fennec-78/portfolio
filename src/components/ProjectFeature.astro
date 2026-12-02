@@ -1,0 +1,106 @@
+---
+// Ligne de projet phare sur l'accueil : grande vidéo + fiche bristol.
+import type { CollectionEntry } from 'astro:content';
+import LoopVideo from './LoopVideo.astro';
+import FactSheet from './FactSheet.astro';
+import Tags from './Tags.astro';
+import { url } from '../lib/text';
+import { t } from '../i18n';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  eager?: boolean;
+}
+const { project, eager = false } = Astro.props;
+const p = project.data;
+---
+
+<article class="feature" data-preview-host>
+  <div class="feature-media">
+    <LoopVideo
+      webm={p.thumbnail?.webm}
+      mp4={p.thumbnail?.mp4}
+      poster={p.thumbnail?.poster}
+      alt={p.thumbnail?.alt ?? p.title}
+      mode="visible"
+      eager={eager}
+      sizes="(min-width: 1264px) 700px, (min-width: 960px) 58vw, 100vw"
+    />
+  </div>
+  <div class="feature-card bristol">
+    <p class="meta">
+      <span class="type">{p.type}</span>
+      {p.status === 'En cours' && <span class="status">{p.status}</span>}
+    </p>
+    <h3><a class="stretched" href={url(`/projets/${p.slug}`)}>{p.title}</a></h3>
+    <p class="pitch">{p.pitch}</p>
+    <FactSheet
+      rows={[
+        { label: t.project.role, value: p.role },
+        { label: t.project.engineAndLang, value: [p.engine, ...p.languages].join(', ') },
+      ]}
+    />
+    <Tags items={p.disciplines} />
+  </div>
+</article>
+
+<style>
+  .feature {
+    position: relative;
+    display: grid;
+    gap: 16px;
+  }
+
+  @media (min-width: 960px) {
+    .feature {
+      grid-template-columns: 7fr 5fr;
+      gap: 24px;
+      align-items: start;
+    }
+  }
+
+  .feature-card {
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .meta {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+
+  h3 {
+    font-size: var(--t-xl);
+    line-height: 2.5rem;
+    font-weight: 750;
+    font-stretch: 87.5%;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  .stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .stretched:focus-visible {
+    outline: none;
+  }
+
+  .feature:has(.stretched:focus-visible) {
+    outline: 2px solid var(--encre);
+    outline-offset: 4px;
+  }
+
+
+  .pitch {
+    font-size: var(--t-s);
+    line-height: 1.5rem;
+  }
+</style>

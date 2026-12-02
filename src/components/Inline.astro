@@ -1,0 +1,11 @@
+---
+// Affiche une ligne de texte du frontmatter avec **gras**, `code` et TODO visibles.
+import { inline } from '../lib/text';
+interface Props {
+  text: string;
+  as?: 'span' | 'p' | 'li' | 'dd';
+}
+const { text, as: Tag = 'span' } = Astro.props;
+---
+
+<Tag set:html={inline(text)} />

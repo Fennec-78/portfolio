@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectFeature from '../components/ProjectFeature.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import Inline from '../components/Inline.astro';
+import { getProjects } from '../lib/projects';
+import { profile } from '../data/profile';
+import { t } from '../i18n';
+import { url } from '../lib/text';
+
+const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 4);
+---
+
+<Base title={t.home.title} description={t.home.description}>
+  <section class="hero page" aria-labelledby="nom">
+    <div class="hero-id">
+      <h1 id="nom">{profile.name}</h1>
+      <p class="headline">{profile.headline}</p>
+      <p class="disciplines">{profile.disciplines}</p>
+    </div>
+    <div class="hero-pitch">
+      <p>{profile.positioning}</p>
+      <p><Inline text={profile.availability} /></p>
+      <p class="actions">
+        <a class="btn btn-plein" href={url('/projets')}>{t.home.seeProjects}</a>
+        <a class="btn btn-trait" href={url(profile.cv)}>{t.nav.cv}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="page featured" id="projets-phares" aria-labelledby="phares-titre">
+    <div class="section-head">
+      <h2 id="phares-titre">{t.home.featured}</h2>
+      <button
+        type="button"
+        class="link-btn"
+        data-preview-toggle
+        data-label-pause={t.home.pausePreviews}
+        data-label-play={t.home.playPreviews}
+        aria-pressed="false"
+        hidden>{t.home.pausePreviews}</button
+      >
+    </div>
+    <div class="feature-list">
+      {featured.map((p, i) => <ProjectFeature project={p} eager={i === 0} />)}
+    </div>
+    <p class="all">
+      <a class="btn btn-trait" href={url('/projets')}>{t.home.allProjects}</a>
+    </p>
+  </section>
+
+  <div class="page contact-wrap">
+    <ContactBlock />
+  </div>
+</Base>
+
+<script>
+  import '../scripts/previews';
+</script>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 24px;
+    padding-block: 24px 40px;
+  }
+
+  @media (min-width: 960px) {
+    .hero {
+      grid-template-columns: 7fr 5fr;
+      align-items: end;
+      padding-block: 16px 40px;
+    }
+  }
+
+  h1 {
+    font-size: var(--t-titan);
+    line-height: 0.92;
+    font-weight: 800;
+    font-stretch: 75%;
+    letter-spacing: -0.01em;
+  }
+
+  .headline {
+    margin-top: 16px;
+    font-family: var(--f-titre);
+    font-size: var(--t-l);
+    line-height: 2rem;
+    font-weight: 650;
+    color: var(--graphite);
+  }
+
+  .disciplines {
+    margin-top: 0;
+    font-family: var(--f-titre);
+    font-size: var(--t-m);
+    line-height: 2rem;
+    color: var(--encre);
+  }
+
+  .hero-pitch {
+    display: grid;
+    gap: 16px;
+  }
+
+  .hero-pitch p + p {
+    margin-top: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .feature-list {
+    display: grid;
+    gap: 40px;
+  }
+
+  .all {
+    margin-top: 40px;
+  }
+
+  .contact-wrap {
+    margin-top: 80px;
+  }
+</style>

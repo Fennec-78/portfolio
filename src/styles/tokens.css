@@ -1,0 +1,39 @@
+/*
+  Direction « Carnet de game designer »
+  Papier millimétré froid, encre bleue, fiches bristol.
+  Toute la mise en page est calée sur une grille de 8 px (--u).
+*/
+:root {
+  /* Couleurs */
+  --papier: #e6eeec;          /* fond, vert-de-gris pâle */
+  --quadrillage: #c5d6d2;     /* lignes fortes (tous les 40 px), filets */
+  --quadrillage-fin: #d9e4e1; /* lignes fines (tous les 8 px) */
+  --bristol: #f7faf9;         /* fiches et feuilles */
+  --encre: #1b2f7a;           /* titres, liens, diagrammes */
+  --encre-sombre: #13225c;    /* survol des boutons */
+  --graphite: #2e3338;        /* texte courant */
+  --plomb: #4f5a63;           /* texte secondaire (6:1 sur papier) */
+  --surligneur: #c8f25a;      /* type de projet, filtres actifs, TODO */
+  --filet: #b4c8c3;           /* bord des fiches */
+
+  /* Grille */
+  --u: 8px;
+  --grand-carreau: 40px;
+  --page: 1200px; /* 30 grands carreaux */
+
+  /* Typographie */
+  --f-titre: 'Bricolage Grotesque Variable', 'Arial Narrow', system-ui, sans-serif;
+  --f-texte: 'Literata Variable', Georgia, 'Times New Roman', serif;
+  --f-code: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
+
+  /* Échelle : quarte juste (1,333) arrondie */
+  --t-xs: 0.875rem;
+  --t-s: 1rem;
+  --t-m: 1.125rem;
+  --t-l: 1.5rem;
+  --t-xl: 2rem;
+  --t-xxl: clamp(2.5rem, 6vw, 4rem);
+  --t-titan: clamp(3.5rem, 10vw, 7.5rem);
+
+  --rayon: 2px;
+}

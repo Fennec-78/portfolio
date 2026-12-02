@@ -1,0 +1,10 @@
+---
+import { t } from '../i18n';
+interface Props {
+  items: readonly string[];
+}
+---
+
+<ul class="tags" aria-label={t.project.disciplines}>
+  {Astro.props.items.map((d) => <li>{d}</li>)}
+</ul>

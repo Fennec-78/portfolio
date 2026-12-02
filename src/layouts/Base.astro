@@ -7,6 +7,7 @@ import textFont from '@fontsource-variable/literata/files/literata-latin-wght-no
 import { t } from '../i18n';
 import { profile } from '../data/profile';
 import { url } from '../lib/text';
+import { hasCv } from '../lib/cv';
 
 interface Props {
   title: string;
@@ -14,9 +15,11 @@ interface Props {
   /** Image Open Graph absolue ou relative au site ; par défaut og.png */
   image?: string;
   type?: 'website' | 'article';
+  /** false sur les pages qui affichent déjà le bloc Contact (pas de doublon). */
+  footer?: boolean;
 }
 
-const { title, description, image = url('og.png'), type = 'website' } = Astro.props;
+const { title, description, image = url('og.png'), type = 'website', footer = true } = Astro.props;
 const site = Astro.site ?? new URL('https://fennec-78.github.io');
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(image, site).href;
@@ -74,7 +77,7 @@ const nav = [
               </li>
             ))
           }
-          <li><a href={url(profile.cv)}>{t.nav.cv}</a></li>
+          {hasCv() && <li><a href={url(profile.cv)}>{t.nav.cv}</a></li>}
         </ul>
       </nav>
     </header>
@@ -83,12 +86,19 @@ const nav = [
       <slot />
     </main>
 
-    <footer class="site-footer page">
-      <p>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      </p>
-      <p class="footer-note">{profile.name}. {t.footer.built}</p>
-    </footer>
+    {
+      footer ? (
+        <footer class="site-footer page">
+          <ul>
+            <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+            <li><a href={profile.linkedin} rel="me">{t.contact.linkedin}</a></li>
+            <li><a href={profile.github} rel="me">{t.contact.github}</a></li>
+          </ul>
+        </footer>
+      ) : (
+        <div class="end" />
+      )
+    }
   </body>
 </html>
 
@@ -155,7 +165,26 @@ const nav = [
     line-height: 1.5rem;
   }
 
-  .footer-note {
-    color: var(--plomb);
+  .site-footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--f-titre);
+  }
+
+  .site-footer li {
+    margin: 0;
+  }
+
+  .site-footer a {
+    display: inline-block;
+    line-height: 3rem;
+  }
+
+  .end {
+    height: 80px;
   }
 </style>

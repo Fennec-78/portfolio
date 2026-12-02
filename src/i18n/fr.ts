@@ -18,6 +18,7 @@ export const fr = {
     description:
       "Portfolio d'Ilyes Zaïdi, développeur jeu vidéo : gameplay, QA et automatisation, UX/UI, level design. Projets Unity et Unreal, rôle détaillé sur chaque jeu.",
     seeProjects: 'Voir les projets',
+    about: 'Mon parcours',
     featured: 'Projets phares',
     allProjects: 'Voir tous les projets',
     pausePreviews: 'Mettre les aperçus en pause',
@@ -92,9 +93,6 @@ export const fr = {
     title: 'Page introuvable',
     text: "Cette page n'existe pas ou a été déplacée.",
     back: "Revenir à l'accueil",
-  },
-  footer: {
-    built: 'Site statique construit avec Astro.',
   },
 } as const;
 

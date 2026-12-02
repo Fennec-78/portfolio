@@ -2,6 +2,7 @@
 import { profile } from '../data/profile';
 import { t } from '../i18n';
 import { url } from '../lib/text';
+import { hasCv, cvTodo } from '../lib/cv';
 interface Props {
   level?: 'h2' | 'h3';
 }
@@ -15,7 +16,7 @@ const { level: H = 'h2' } = Astro.props;
   <ul class="contact-links">
     <li><a href={profile.linkedin} rel="me">{t.contact.linkedin}</a></li>
     <li><a href={profile.github} rel="me">{t.contact.github} ({profile.githubHandle})</a></li>
-    <li><a href={url(profile.cv)}>{t.contact.cv}</a></li>
+    <li>{hasCv() ? <a href={url(profile.cv)}>{t.contact.cv}</a> : <mark class="todo">{cvTodo}</mark>}</li>
   </ul>
 </section>
 

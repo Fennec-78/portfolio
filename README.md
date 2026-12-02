@@ -37,14 +37,14 @@ Le projet apparaît alors sur `/projets`, dans les filtres, dans la navigation p
 | `title` | oui | `Snake` |
 | `slug` | oui | `snake`, donne l'adresse `/projets/snake` |
 | `pitch` | oui | Une phrase qui décrit le jeu |
-| `type` | oui | `Équipe`, `Personnel` ou `Cours` |
+| `type` | oui | `Équipe`, `Personnel` ou `Cours`, ou plusieurs : `[Équipe, Cours]` |
 | `status` | non | `Terminé` (par défaut) ou `En cours` |
 | `featured` | non | `true` pour l'afficher sur l'accueil |
 | `order` | oui | Ordre d'affichage, du plus petit au plus grand |
 | `role` | oui | Ton rôle, affiché sur la vignette |
 | `team` | oui | `6 personnes` |
 | `duration` | oui | `1 semaine, du 25 au 31 janvier 2026` |
-| `engine` | oui | `Unity 6 (6000.3.5f1)` |
+| `engine` | oui | `Unity` (même format pour tous les projets, sans version) |
 | `languages`, `tools`, `platforms` | non | Listes : `[C#]` |
 | `disciplines` | oui | Une ou plusieurs valeurs parmi celles de `src/data/taxonomy.ts` |
 | `thumbnail` | non | Vignette : `webm`, `mp4`, `poster` (image), `alt` |

@@ -36,4 +36,9 @@ const walk = (dir) => {
 };
 
 roots.forEach(walk);
+
+if (!fs.existsSync('public/cv/CV_Zaidi_Ilyes.pdf')) {
+  console.log('\npublic/cv/\n  CV absent : déposer CV_Zaidi_Ilyes.pdf (les liens « CV (PDF) » réapparaissent seuls)');
+  total++;
+}
 console.log(`\n${total} TODO restant(s).`);

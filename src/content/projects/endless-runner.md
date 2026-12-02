@@ -1,8 +1,8 @@
 ---
 title: Endless Runner
 slug: endless-runner
-pitch: Un endless runner en 3D sous Unreal Engine 5.6, avec une piste générée au fil de la course, des obstacles, un score et une difficulté qui augmente.
-type: Cours
+pitch: Un endless runner en 3D sous Unreal Engine, avec une piste générée au fil de la course, des obstacles, un score et une difficulté qui augmente.
+type: [Équipe, Cours]
 status: Terminé
 featured: true
 order: 3
@@ -10,7 +10,7 @@ order: 3
 role: "Génération procédurale du sol (TODO : à confirmer)"
 team: "6 personnes (TODO : à confirmer)"
 duration: 1 semaine, du 16 au 23 février 2026
-engine: Unreal Engine 5.6
+engine: Unreal Engine
 languages: [Blueprints, C++]
 tools: [Git, GitHub]
 platforms: ["TODO : plateforme (ex. Windows)"]

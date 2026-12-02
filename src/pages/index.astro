@@ -7,11 +7,12 @@ import { getProjects } from '../lib/projects';
 import { profile } from '../data/profile';
 import { t } from '../i18n';
 import { url } from '../lib/text';
+import { hasCv, cvTodo } from '../lib/cv';
 
 const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 4);
 ---
 
-<Base title={t.home.title} description={t.home.description}>
+<Base title={t.home.title} description={t.home.description} footer={false}>
   <section class="hero page" aria-labelledby="nom">
     <div class="hero-id">
       <h1 id="nom">{profile.name}</h1>
@@ -23,7 +24,8 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 4
       <p><Inline text={profile.availability} /></p>
       <p class="actions">
         <a class="btn btn-plein" href={url('/projets')}>{t.home.seeProjects}</a>
-        <a class="btn btn-trait" href={url(profile.cv)}>{t.nav.cv}</a>
+        <a class="btn btn-trait" href={url('/a-propos')}>{t.home.about}</a>
+        {hasCv() ? <a class="btn btn-trait" href={url(profile.cv)}>{t.nav.cv}</a> : <mark class="todo">{cvTodo}</mark>}
       </p>
     </div>
   </section>

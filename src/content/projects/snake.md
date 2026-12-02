@@ -2,7 +2,7 @@
 title: Snake
 slug: snake
 pitch: Un Snake sous Unity 6 avec des bonus et des malus de vitesse, et un top 10 des scores sauvegardé même après la fermeture du jeu.
-type: Équipe
+type: [Équipe, Cours]
 status: Terminé
 featured: true
 order: 2
@@ -10,9 +10,9 @@ order: 2
 role: "Interface : menu principal et écran de fin de partie (TODO : à confirmer)"
 team: "6 personnes (TODO : à confirmer)"
 duration: 1 semaine, du 25 au 31 janvier 2026
-engine: Unity 6 (6000.3.5f1)
+engine: Unity
 languages: [C#]
-tools: [TextMesh Pro, Visual Studio, Git, GitHub]
+tools: [Visual Studio, Git, GitHub]
 platforms: ["TODO : plateforme (ex. Windows)"]
 disciplines: [UX/UI]
 

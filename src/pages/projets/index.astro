@@ -8,7 +8,7 @@ import { t } from '../../i18n';
 const projects = await getProjects();
 // On ne propose que les filtres qui correspondent à au moins un projet.
 const disciplines = DISCIPLINES.filter((d) => projects.some((p) => p.data.disciplines.includes(d)));
-const types = PROJECT_TYPES.filter((ty) => projects.some((p) => p.data.type === ty));
+const types = PROJECT_TYPES.filter((ty) => projects.some((p) => p.data.type.includes(ty)));
 const L = t.projects;
 ---
 

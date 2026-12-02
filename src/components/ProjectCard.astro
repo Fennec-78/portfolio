@@ -15,7 +15,7 @@ const { project, eager = false } = Astro.props;
 const p = project.data;
 ---
 
-<li class="card bristol" data-preview-host data-disciplines={p.disciplines.join('|')} data-type={p.type}>
+<li class="card bristol" data-preview-host data-disciplines={p.disciplines.join('|')} data-types={p.type.join('|')}>
   <LoopVideo
     webm={p.thumbnail?.webm}
     mp4={p.thumbnail?.mp4}
@@ -27,7 +27,7 @@ const p = project.data;
   />
   <div class="card-body">
     <p class="meta">
-      <span class="type">{p.type}</span>
+      {p.type.map((ty) => <span class="type">{ty}</span>)}
       {p.status === 'En cours' && <span class="status">{p.status}</span>}
     </p>
     <h2><a class="stretched" href={url(`/projets/${p.slug}`)}>{p.title}</a></h2>

@@ -22,7 +22,8 @@ if (root) {
     for (const card of cards) {
       const own = card.dataset.disciplines!.split('|');
       const okD = disciplines.length === 0 || disciplines.some((d) => own.includes(d));
-      const okT = types.length === 0 || types.includes(card.dataset.type!);
+      const ownTypes = card.dataset.types!.split('|');
+      const okT = types.length === 0 || types.some((ty) => ownTypes.includes(ty));
       card.hidden = !(okD && okT);
       if (!card.hidden) shown++;
     }

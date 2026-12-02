@@ -40,7 +40,10 @@ const projects = defineCollection({
       title: z.string(),
       slug: z.string().regex(/^[a-z0-9-]+$/, 'Le slug ne contient que a-z, 0-9 et des tirets.'),
       pitch: z.string(),
-      type: z.enum(PROJECT_TYPES),
+      // Un ou plusieurs types : « type: Cours » ou « type: [Équipe, Cours] »
+      type: z
+        .union([z.enum(PROJECT_TYPES), z.array(z.enum(PROJECT_TYPES)).min(1)])
+        .transform((v) => (Array.isArray(v) ? v : [v])),
       status: z.enum(STATUSES).default('Terminé'),
       featured: z.boolean().default(false),
       order: z.number(),

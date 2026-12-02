@@ -2,7 +2,7 @@
 title: Lil' Sbires
 slug: lil-sbires
 pitch: Un jeu coopératif en ligne à 4 joueurs. Des monstres doivent s'allier pour enlever une princesse, mais un seul d'entre eux remporte la récompense.
-type: Personnel
+type: [Équipe, Personnel]
 status: En cours
 featured: true
 order: 1
@@ -12,7 +12,7 @@ team: 2 personnes
 duration: "TODO : depuis quand (ex. depuis mars 2026)"
 engine: Unity
 languages: [C#]
-tools: [Netcode for GameObjects]
+tools: ["TODO : outils utilisés (ex. Git, Visual Studio, Rider)"]
 platforms: ["TODO : plateforme (ex. Windows)"]
 # TODO : disciplines supposées d'après le pitch, à confirmer
 disciplines: [Réseau, Gameplay]
@@ -24,7 +24,7 @@ systems:
   - name: "TODO : nom du système (ex. synchronisation réseau des joueurs)"
     problem: "TODO : le problème à résoudre, en une ou deux phrases."
     solution:
-      - "TODO : ta solution, avec des valeurs concrètes (autorité serveur ou client, tick rate, nombre de joueurs, gestion de la latence)."
+      - "TODO : ta solution, avec des valeurs concrètes (autorité serveur ou client, tick rate, nombre de joueurs, gestion de la latence). Citer ici Netcode for GameObjects et les composants utilisés."
     components: []
 
 learnings:

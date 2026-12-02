@@ -29,7 +29,7 @@ const p = project.data;
   </div>
   <div class="feature-card bristol">
     <p class="meta">
-      <span class="type">{p.type}</span>
+      {p.type.map((ty) => <span class="type">{ty}</span>)}
       {p.status === 'En cours' && <span class="status">{p.status}</span>}
     </p>
     <h3><a class="stretched" href={url(`/projets/${p.slug}`)}>{p.title}</a></h3>

@@ -56,7 +56,7 @@ const links = [
     <header class="head page">
       <p class="back"><a href={url('/projets')}>{L.back}</a></p>
       <p class="meta">
-        <span class="type">{p.type}</span>
+        {p.type.map((ty) => <span class="type">{ty}</span>)}
         {p.status === 'En cours' && <span class="status">{p.status}</span>}
       </p>
       <h1>{p.title}</h1>

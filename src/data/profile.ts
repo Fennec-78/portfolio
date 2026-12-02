@@ -6,18 +6,19 @@ export const profile = {
   headline: 'Développeur jeu vidéo',
   disciplines: 'Gameplay, QA et automatisation, UX/UI, level design',
   positioning:
-    "Formé au développement de jeux vidéo à l'UQAC, au Québec. Je cherche un CDI, un CDD ou une mission d'intérim, en France ou à l'international.",
-  availability: 'TODO : date de disponibilité et ville (ex. « Disponible dès janvier 2027, basé en Île-de-France »)',
+    "Diplômé d'un BUT Informatique (Université Paris-Saclay) et formé au développement de jeux vidéo à l'UQAC, au Québec. Je cherche un poste dans le jeu vidéo, en CDI ou en CDD, en France ou à l'international.",
+  availability: "Disponible immédiatement. Basé en Île-de-France, mobile en France et à l'international.",
 
   email: 'ilyes.zaidi.pro@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/ilyes-zaidi-499931293',
+  // « ilyes-zaïdi » encodé (ï = %C3%AF) pour que le lien marche partout
+  linkedin: 'https://www.linkedin.com/in/ilyes-za%C3%AFdi-499931293',
   github: 'https://github.com/Fennec-78',
   githubHandle: 'Fennec-78',
   cv: 'cv/CV_Zaidi_Ilyes.pdf',
 
   education: [
     {
-      title: 'Baccalauréat en développement de jeux vidéo (mobilité internationale)',
+      title: 'Bachelor en développement de jeux vidéo (mobilité internationale)',
       school: 'UQAC, Saguenay, Canada',
       period: '2025 – 2026',
       points: [
@@ -59,6 +60,8 @@ export const profile = {
       role: 'Stage développeur full-stack',
       place: 'Paris',
       period: 'Mai – juillet 2026',
+      mission:
+        "Pendant trois mois, j'ai participé au développement d'une plateforme de tests en ligne, de l'interface React au back-end NestJS et à la base PostgreSQL. Mon travail portait surtout sur la sécurité et sur l'intégrité des tests passés par les candidats.",
       points: [
         "**Anti-triche** : verrouillage du navigateur, détection d'ouverture d'onglet, contrôle de l'intégrité de session sur une plateforme de tests en ligne.",
         '**Sécurité** : authentification OAuth/JWT, chiffrement des données.',
@@ -70,6 +73,8 @@ export const profile = {
       role: 'Stage développeur informatique',
       place: 'Paris',
       period: 'Mai – juillet 2025',
+      mission:
+        "Pendant trois mois, j'ai automatisé la collecte de données utilisée pour la prospection de l'entreprise et fiabilisé son CRM avec des scripts de vérification en Python.",
       points: [
         '**Automatisation** : scripts Python et Selenium de collecte de données.',
         "**Vérification** : scripts de contrôle de l'intégrité des données d'un CRM.",

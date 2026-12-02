@@ -4,8 +4,8 @@ slug: endless-runner
 pitch: Un endless runner en 3D sous Unreal Engine, avec une piste générée au fil de la course, des obstacles, un score et une difficulté qui augmente.
 type: [Équipe, Cours]
 status: Terminé
-featured: true
-order: 3
+featured: false
+order: 5
 
 role: "Génération procédurale du sol (TODO : à confirmer)"
 team: "6 personnes (TODO : à confirmer)"

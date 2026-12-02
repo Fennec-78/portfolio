@@ -4,8 +4,8 @@ slug: snake
 pitch: Un Snake sous Unity 6 avec des bonus et des malus de vitesse, et un top 10 des scores sauvegardé même après la fermeture du jeu.
 type: [Équipe, Cours]
 status: Terminé
-featured: true
-order: 2
+featured: false
+order: 6
 
 role: "Interface : menu principal et écran de fin de partie (TODO : à confirmer)"
 team: "6 personnes (TODO : à confirmer)"
